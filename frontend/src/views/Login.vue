@@ -122,7 +122,7 @@
                 size="large"
                 :disabled="smsCountdown > 0 || phoneLoginLoading"
                 :loading="smsSending"
-                @click="sendSmsCode"
+                @click="handleSendSmsCode"
                 class="sms-btn"
               >
                 {{ smsCountdown > 0 ? `${smsCountdown}s` : '获取验证码' }}
@@ -507,7 +507,7 @@ const sendSmsCodeHandler = async (phone, type, sendingRef, countdownRef) => {
   }
 }
 
-const sendSmsCode = () => sendSmsCodeHandler(phoneLoginForm.phone, 'login', smsSending, smsCountdown)
+const handleSendSmsCode = () => sendSmsCodeHandler(phoneLoginForm.phone, 'login', smsSending, smsCountdown)
 const sendRegisterSmsCode = () => sendSmsCodeHandler(registerForm.phone, 'register', registerSmsSending, registerSmsCountdown)
 const sendResetSmsCode = () => sendSmsCodeHandler(resetForm.phone, 'reset', resetSmsSending, resetSmsCountdown)
 
