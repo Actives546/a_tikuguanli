@@ -24,4 +24,15 @@ public interface RoleMenuMapper extends BaseMapper<RoleMenu> {
             "</foreach>" +
             "</script>")
     int insertBatch(@Param("roleId") Long roleId, @Param("menuIds") List<Long> menuIds);
+
+    @Delete("DELETE FROM role_menu WHERE menu_id = #{menuId}")
+    int deleteByMenuId(@Param("menuId") Long menuId);
+
+    @Delete("<script>" +
+            "DELETE FROM role_menu WHERE menu_id IN " +
+            "<foreach collection='menuIds' item='menuId' open='(' separator=',' close=')'>" +
+            "#{menuId}" +
+            "</foreach>" +
+            "</script>")
+    int deleteByMenuIds(@Param("menuIds") List<Long> menuIds);
 }
