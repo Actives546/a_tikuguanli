@@ -19,7 +19,6 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -71,7 +70,7 @@ public class QuestionExcelServiceImpl implements QuestionExcelService {
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setCharacterEncoding("utf-8");
         try (Workbook workbook = new XSSFWorkbook()) {
-            String fileName = URLEncoder.encode("题目数据_" + System.currentTimeMillis(), StandardCharsets.UTF_8);
+            String fileName = URLEncoder.encode("题目数据_" + System.currentTimeMillis(), "UTF-8");
             response.setHeader("Content-Disposition", "attachment;filename=" + fileName + ".xlsx");
 
             Sheet sheet = workbook.createSheet("题目列表");
@@ -143,7 +142,7 @@ public class QuestionExcelServiceImpl implements QuestionExcelService {
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setCharacterEncoding("utf-8");
         try (Workbook workbook = new XSSFWorkbook()) {
-            String fileName = URLEncoder.encode("题目导入模板", StandardCharsets.UTF_8);
+            String fileName = URLEncoder.encode("题目导入模板", "UTF-8");
             response.setHeader("Content-Disposition", "attachment;filename=" + fileName + ".xlsx");
 
             Sheet sheet = workbook.createSheet("题目列表");
