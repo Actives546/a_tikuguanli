@@ -18,7 +18,7 @@
         class="sidebar-menu"
       >
         <template v-for="menu in filteredMenus" :key="menu.id">
-          <el-sub-menu v-if="menu.children && menu.children.length > 0" :index="menu.path">
+          <el-sub-menu v-if="menu.children && menu.children.length > 0" :index="String(menu.id)">
             <template #title>
               <el-icon><component :is="getIconComponent(menu.icon)" /></el-icon>
               <span>{{ menu.name }}</span>
@@ -92,7 +92,6 @@ import {
   HomeFilled, Menu, Setting, User, Avatar, List, Folder, Tickets
 } from '@element-plus/icons-vue'
 import { getUserInfo, logout } from '@/api/auth'
-import { getUserMenus } from '@/api/menu'
 
 const iconMap = {
   Document,
@@ -122,7 +121,54 @@ const userInfo = ref({
   roles: [],
   permissions: []
 })
-const menus = ref([])
+// 静态菜单数据（临时使用，后续对接后端接口再替换）
+const menus = ref([
+  {
+    id: 1,
+    name: '首页',
+    path: '/home',
+    icon: 'HomeFilled',
+    type: 1,
+    status: 1,
+    children: []
+  },
+  {
+    id: 2,
+    name: '题库管理',
+    path: '/question',
+    icon: 'Folder',
+    type: 1,
+    status: 1,
+    children: [
+      { id: 21, name: '分类管理', path: '/question/category', icon: 'List', type: 2, status: 1 },
+      { id: 22, name: '题目管理', path: '/question/list', icon: 'Document', type: 2, status: 1 }
+    ]
+  },
+  {
+    id: 3,
+    name: '试卷管理',
+    path: '/paper',
+    icon: 'Tickets',
+    type: 1,
+    status: 1,
+    children: [
+      { id: 31, name: '试卷列表', path: '/paper/list', icon: 'List', type: 2, status: 1 }
+    ]
+  },
+  {
+    id: 4,
+    name: '系统管理',
+    path: '/system',
+    icon: 'Setting',
+    type: 1,
+    status: 1,
+    children: [
+      { id: 41, name: '用户管理', path: '/system/user', icon: 'User', type: 2, status: 1 },
+      { id: 42, name: '角色管理', path: '/system/role', icon: 'Avatar', type: 2, status: 1 },
+      { id: 43, name: '菜单管理', path: '/system/menu', icon: 'Menu', type: 2, status: 1 }
+    ]
+  }
+])
 const breadcrumbs = ref([])
 
 const activeMenu = computed(() => {
@@ -130,36 +176,8 @@ const activeMenu = computed(() => {
 })
 
 const filteredMenus = computed(() => {
-  return filterMenusByPermission(menus.value)
+  return menus.value
 })
-
-const filterMenusByPermission = (menuList) => {
-  if (!menuList || menuList.length === 0) return []
-  
-  return menuList
-    .filter(menu => {
-      if (menu.status === 0) {
-        return false
-      }
-      if (menu.type === 3) {
-        return false
-      }
-      if (menu.children && menu.children.length > 0) {
-        const filteredChildren = filterMenusByPermission(menu.children)
-        return filteredChildren.length > 0
-      }
-      return true
-    })
-    .map(menu => {
-      if (menu.children && menu.children.length > 0) {
-        return {
-          ...menu,
-          children: filterMenusByPermission(menu.children)
-        }
-      }
-      return menu
-    })
-}
 
 const fetchUserInfo = async () => {
   try {
@@ -175,14 +193,6 @@ const fetchUserInfo = async () => {
   }
 }
 
-const fetchMenus = async () => {
-  try {
-    const res = await getUserMenus()
-    menus.value = res.data || []
-  } catch (error) {
-    console.error('获取菜单失败:', error)
-  }
-}
 
 const generateBreadcrumbs = () => {
   const crumbs = [{ name: '首页', path: '/home' }]
@@ -263,7 +273,6 @@ watch(() => route.path, () => {
 
 onMounted(() => {
   fetchUserInfo()
-  fetchMenus()
   generateBreadcrumbs()
 })
 </script>
