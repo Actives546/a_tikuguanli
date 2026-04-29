@@ -5,8 +5,8 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.tikuguanli.entity.Question;
 import com.tikuguanli.entity.QuestionCategory;
 import com.tikuguanli.mapper.QuestionCategoryMapper;
+import com.tikuguanli.mapper.QuestionMapper;
 import com.tikuguanli.service.QuestionCategoryService;
-import com.tikuguanli.service.QuestionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class QuestionCategoryServiceImpl extends ServiceImpl<QuestionCategoryMapper, QuestionCategory> implements QuestionCategoryService {
 
-    private final QuestionService questionService;
+    private final QuestionMapper questionMapper;
 
     @Override
     public List<QuestionCategory> getCategoryTree() {
@@ -170,8 +170,11 @@ public class QuestionCategoryServiceImpl extends ServiceImpl<QuestionCategoryMap
 
     @Override
     public boolean hasQuestions(Long categoryId) {
-        List<Question> questions = questionService.getQuestionsByCategoryId(categoryId);
-        return questions != null && !questions.isEmpty();
+        LambdaQueryWrapper<Question> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Question::getCategoryId, categoryId)
+                .eq(Question::getDeleted, 0);
+        Long count = questionMapper.selectCount(wrapper);
+        return count != null && count > 0;
     }
 
     @Override
