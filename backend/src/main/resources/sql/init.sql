@@ -81,6 +81,22 @@ CREATE TABLE IF NOT EXISTS role_menu (
     KEY idx_menu_id (menu_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='角色菜单关联表';
 
+-- 题目分类表
+CREATE TABLE IF NOT EXISTS question_category (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '分类ID',
+    parent_id BIGINT DEFAULT 0 COMMENT '父分类ID，0表示顶级分类',
+    name VARCHAR(100) NOT NULL COMMENT '分类名称',
+    description VARCHAR(255) COMMENT '分类描述',
+    sort INT DEFAULT 0 COMMENT '排序',
+    status INT DEFAULT 1 COMMENT '状态：0禁用 1启用',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted INT DEFAULT 0 COMMENT '逻辑删除：0未删除 1已删除',
+    KEY idx_parent_id (parent_id),
+    KEY idx_deleted (deleted),
+    UNIQUE KEY uk_parent_name (parent_id, name, deleted)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='题目分类表';
+
 -- =============================================
 -- 初始数据
 -- 用户名: admin 密码: 123456
@@ -94,6 +110,7 @@ TRUNCATE TABLE role;
 TRUNCATE TABLE menu;
 TRUNCATE TABLE user_role;
 TRUNCATE TABLE role_menu;
+TRUNCATE TABLE question_category;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- 插入角色
@@ -164,3 +181,14 @@ INSERT INTO role_menu (role_id, menu_id, create_time) VALUES
 (3, 3, NOW()),
 (3, 5, NOW()),
 (3, 6, NOW());
+
+-- 插入题目分类初始数据
+INSERT INTO question_category (id, parent_id, name, description, sort, status, create_time, update_time, deleted) VALUES 
+(1, 0, '单选题', '单选类型题目', 1, 1, NOW(), NOW(), 0),
+(2, 0, '多选题', '多选类型题目', 2, 1, NOW(), NOW(), 0),
+(3, 0, '判断题', '判断类型题目', 3, 1, NOW(), NOW(), 0),
+(4, 0, '填空题', '填空类型题目', 4, 1, NOW(), NOW(), 0),
+(5, 1, '语文单选题', '语文科目单选题', 1, 1, NOW(), NOW(), 0),
+(6, 1, '数学单选题', '数学科目单选题', 2, 1, NOW(), NOW(), 0),
+(7, 5, '阅读理解', '语文阅读理解类题目', 1, 1, NOW(), NOW(), 0),
+(8, 5, '古诗词', '语文古诗词类题目', 2, 1, NOW(), NOW(), 0);
