@@ -22,6 +22,7 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -183,7 +184,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public List<String> getUserRoles(Long userId) {
         List<Role> roles = roleMapper.selectByUserId(userId);
         if (CollectionUtils.isEmpty(roles)) {
-            return List.of();
+            return Collections.emptyList();
         }
         return roles.stream()
                 .map(Role::getCode)
