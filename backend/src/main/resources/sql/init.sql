@@ -97,6 +97,29 @@ CREATE TABLE IF NOT EXISTS question_category (
     UNIQUE KEY uk_parent_name (parent_id, name, deleted)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='题目分类表';
 
+-- 题目表
+CREATE TABLE IF NOT EXISTS question (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '题目ID',
+    category_id BIGINT NOT NULL COMMENT '分类ID',
+    title TEXT NOT NULL COMMENT '题目标题（富文本）',
+    type VARCHAR(20) NOT NULL DEFAULT 'SINGLE' COMMENT '题目类型：SINGLE单选题 MULTIPLE多选题 JUDGE判断题 FILL填空题 ESSAY简答题',
+    options TEXT COMMENT '选项（JSON格式）',
+    answer TEXT COMMENT '答案',
+    analysis TEXT COMMENT '解析（富文本）',
+    difficulty INT DEFAULT 3 COMMENT '难度：1简单 2较易 3中等 4较难 5困难',
+    score DECIMAL(10,2) DEFAULT 1.00 COMMENT '分值',
+    sort INT DEFAULT 0 COMMENT '排序',
+    status INT DEFAULT 1 COMMENT '状态：0禁用 1启用',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted INT DEFAULT 0 COMMENT '逻辑删除：0未删除 1已删除',
+    KEY idx_category_id (category_id),
+    KEY idx_deleted (deleted),
+    KEY idx_type (type),
+    KEY idx_difficulty (difficulty),
+    KEY idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='题目表';
+
 -- =============================================
 -- 初始数据
 -- 用户名: admin 密码: 123456
@@ -111,6 +134,7 @@ TRUNCATE TABLE menu;
 TRUNCATE TABLE user_role;
 TRUNCATE TABLE role_menu;
 TRUNCATE TABLE question_category;
+TRUNCATE TABLE question;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- 插入角色
