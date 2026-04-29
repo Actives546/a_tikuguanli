@@ -17,6 +17,12 @@ public interface QuestionCategoryService extends IService<QuestionCategory> {
 
     boolean deleteCategory(Long id);
 
+    boolean deleteCategoryWithCascade(Long id);
+
+    boolean hasQuestions(Long categoryId);
+
+    List<QuestionCategory> getAllChildren(Long parentId);
+
     boolean updateSort(Long id, Integer sort);
 
     boolean moveCategory(Long id, Long newParentId);
