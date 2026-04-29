@@ -20,7 +20,7 @@
         <template v-for="menu in filteredMenus" :key="menu.id">
           <el-sub-menu v-if="menu.children && menu.children.length > 0" :index="menu.path">
             <template #title>
-              <el-icon><component :is="menu.icon || 'Menu'" /></el-icon>
+              <el-icon><component :is="getIconComponent(menu.icon)" /></el-icon>
               <span>{{ menu.name }}</span>
             </template>
             <el-menu-item
@@ -28,12 +28,12 @@
               :key="child.id"
               :index="child.path"
             >
-              <el-icon><component :is="child.icon || 'Menu'" /></el-icon>
+              <el-icon><component :is="getIconComponent(child.icon)" /></el-icon>
               <template #title>{{ child.name }}</template>
             </el-menu-item>
           </el-sub-menu>
           <el-menu-item v-else :index="menu.path">
-            <el-icon><component :is="menu.icon || 'Menu'" /></el-icon>
+            <el-icon><component :is="getIconComponent(menu.icon)" /></el-icon>
             <template #title>{{ menu.name }}</template>
           </el-menu-item>
         </template>
@@ -89,10 +89,32 @@ import { useRouter, useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Document, Fold, Expand, ArrowDown, UserFilled,
-  HomeFilled, Menu
+  HomeFilled, Menu, Setting, User, Avatar, List, Folder, Tickets,
+  Lock, Unlock, View, EditPen, DeleteFilled, PlusFilled, SearchFilled,
+  Search, Plus, Refresh, Edit, Delete, FolderOpened, Operation,
+  Download, Upload, RefreshRight, Share, Link, Star, Heart,
+  Message, Bell, WarnCircle, CircleCheck, CircleClose, InfoFilled,
+  ArrowRight, ArrowLeft, ArrowUp, Connection, Coin, Monitor, Tools,
+  DataAnalysis, OfficeBuilding
 } from '@element-plus/icons-vue'
 import { getUserInfo, logout } from '@/api/auth'
 import { getUserMenus } from '@/api/menu'
+
+const iconMap = {
+  Document, Fold, Expand, ArrowDown, UserFilled,
+  HomeFilled, Menu, Setting, User, Avatar, List, Folder, Tickets,
+  Lock, Unlock, View, EditPen, DeleteFilled, PlusFilled, SearchFilled,
+  Search, Plus, Refresh, Edit, Delete, FolderOpened, Operation,
+  Download, Upload, RefreshRight, Share, Link, Star, Heart,
+  Message, Bell, WarnCircle, CircleCheck, CircleClose, InfoFilled,
+  ArrowRight, ArrowLeft, ArrowUp, Connection, Coin, Monitor, Tools,
+  DataAnalysis, OfficeBuilding
+}
+
+const getIconComponent = (iconName) => {
+  if (!iconName) return Menu
+  return iconMap[iconName] || Menu
+}
 
 const router = useRouter()
 const route = useRoute()
@@ -121,6 +143,12 @@ const filterMenusByPermission = (menuList) => {
   
   return menuList
     .filter(menu => {
+      if (menu.status === 0) {
+        return false
+      }
+      if (menu.type === 3) {
+        return false
+      }
       if (menu.children && menu.children.length > 0) {
         const filteredChildren = filterMenusByPermission(menu.children)
         return filteredChildren.length > 0
