@@ -18,7 +18,7 @@
         class="sidebar-menu"
       >
         <template v-for="menu in filteredMenus" :key="menu.id">
-          <el-sub-menu v-if="menu.children && menu.children.length > 0" :index="menu.path">
+          <el-sub-menu v-if="menu.children && menu.children.length > 0" :index="String(menu.id)">
             <template #title>
               <el-icon><component :is="getIconComponent(menu.icon)" /></el-icon>
               <span>{{ menu.name }}</span>
