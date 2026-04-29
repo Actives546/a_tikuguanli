@@ -396,7 +396,7 @@ public class QuestionExcelServiceImpl implements QuestionExcelService {
                 return cell.getStringCellValue().trim();
             case NUMERIC:
                 if (DateUtil.isCellDateFormatted(cell)) {
-                    return cell.getLocalDateTimeCellValue().toString();
+                    return cell.getDateCellValue().toString();
                 }
                 return String.valueOf((long) cell.getNumericCellValue());
             case BOOLEAN:
