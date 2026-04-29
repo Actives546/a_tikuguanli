@@ -80,7 +80,7 @@ public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> i
     @Transactional(rollbackFor = Exception.class)
     public boolean createQuestion(Question question) {
         if (question.getCategoryId() == null || question.getCategoryId() <= 0) {
-            throw new RuntimeException("请选择题目分类");
+            throw new RuntimeException("请选择题目分类信息");
         }
 
         QuestionCategory category = questionCategoryService.getById(question.getCategoryId());
@@ -109,7 +109,7 @@ public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> i
     public boolean updateQuestion(Question question) {
         Question existing = this.getById(question.getId());
         if (existing == null || existing.getDeleted() == 1) {
-            throw new RuntimeException("题目不存在");
+            throw new RuntimeException("该题目不存在");
         }
 
         if (question.getCategoryId() != null && question.getCategoryId() > 0) {
