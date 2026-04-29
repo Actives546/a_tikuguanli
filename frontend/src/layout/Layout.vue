@@ -59,7 +59,7 @@
         <div class="header-right">
           <el-dropdown @command="handleCommand">
             <span class="user-info">
-              <el-avatar :size="32" icon="UserFilled" />
+              <el-avatar :size="32" :icon="UserFilled" />
               <span class="username">{{ userInfo.nickname || userInfo.username }}</span>
               <el-icon class="arrow-icon"><ArrowDown /></el-icon>
             </span>
@@ -89,26 +89,21 @@ import { useRouter, useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Document, Fold, Expand, ArrowDown, UserFilled,
-  HomeFilled, Menu, Setting, User, Avatar, List, Folder, Tickets,
-  Lock, Unlock, View, EditPen, DeleteFilled, PlusFilled, SearchFilled,
-  Search, Plus, Refresh, Edit, Delete, FolderOpened, Operation,
-  Download, Upload, RefreshRight, Share, Link, Star, Heart,
-  Message, Bell, WarnCircle, CircleCheck, CircleClose, InfoFilled,
-  ArrowRight, ArrowLeft, ArrowUp, Connection, Coin, Monitor, Tools,
-  DataAnalysis, OfficeBuilding
+  HomeFilled, Menu, Setting, User, Avatar, List, Folder, Tickets
 } from '@element-plus/icons-vue'
 import { getUserInfo, logout } from '@/api/auth'
 import { getUserMenus } from '@/api/menu'
 
 const iconMap = {
-  Document, Fold, Expand, ArrowDown, UserFilled,
-  HomeFilled, Menu, Setting, User, Avatar, List, Folder, Tickets,
-  Lock, Unlock, View, EditPen, DeleteFilled, PlusFilled, SearchFilled,
-  Search, Plus, Refresh, Edit, Delete, FolderOpened, Operation,
-  Download, Upload, RefreshRight, Share, Link, Star, Heart,
-  Message, Bell, WarnCircle, CircleCheck, CircleClose, InfoFilled,
-  ArrowRight, ArrowLeft, ArrowUp, Connection, Coin, Monitor, Tools,
-  DataAnalysis, OfficeBuilding
+  Document,
+  HomeFilled,
+  Menu,
+  Setting,
+  User,
+  Avatar,
+  List,
+  Folder,
+  Tickets
 }
 
 const getIconComponent = (iconName) => {
