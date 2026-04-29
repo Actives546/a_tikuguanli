@@ -319,10 +319,15 @@ onMounted(() => {
 }
 
 .collapse-btn {
-  font-size: 20px;
+  font-size: 28px;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 6px;
+  padding: 12px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
   transition: all 0.3s;
   color: #606266;
 }
