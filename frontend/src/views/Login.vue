@@ -1,16 +1,9 @@
 <template>
   <div class="login-container">
-    <div class="background-decorations">
-      <div class="circle circle-1"></div>
-      <div class="circle circle-2"></div>
-      <div class="circle circle-3"></div>
-      <div class="circle circle-4"></div>
-    </div>
-
     <div class="login-card">
       <div class="card-header">
         <div class="logo">
-          <el-icon :size="40" color="#409EFF"><Document /></el-icon>
+          <el-icon :size="32" color="#fff"><Document /></el-icon>
         </div>
         <h2 class="title">题库管理系统</h2>
         <p class="subtitle">高效便捷的在线题库管理平台</p>
@@ -254,7 +247,7 @@
     <el-dialog
       v-model="showResetDialog"
       title="重置密码"
-      width="400px"
+      width="420px"
       :close-on-click-modal="false"
     >
       <el-form
@@ -318,7 +311,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, watch } from 'vue'
+import { ref, reactive, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Document, User, Lock, Picture, Phone, Key, UserFilled } from '@element-plus/icons-vue'
@@ -628,107 +621,40 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.background-decorations {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.circle {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  animation: float 20s infinite ease-in-out;
-}
-
-.circle-1 {
-  width: 400px;
-  height: 400px;
-  top: -100px;
-  left: -100px;
-  animation-delay: 0s;
-}
-
-.circle-2 {
-  width: 300px;
-  height: 300px;
-  bottom: -50px;
-  right: -50px;
-  animation-delay: -5s;
-}
-
-.circle-3 {
-  width: 200px;
-  height: 200px;
-  top: 50%;
-  right: 10%;
-  animation-delay: -10s;
-}
-
-.circle-4 {
-  width: 150px;
-  height: 150px;
-  bottom: 20%;
-  left: 15%;
-  animation-delay: -15s;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  25% {
-    transform: translate(50px, -50px) scale(1.1);
-  }
-  50% {
-    transform: translate(0, -100px) scale(1);
-  }
-  75% {
-    transform: translate(-50px, -50px) scale(0.9);
-  }
+  background-color: #f5f7fa;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(64, 158, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(64, 158, 255, 0.05) 0%, transparent 50%);
 }
 
 .login-card {
-  width: 450px;
+  width: 420px;
   max-width: 90vw;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: 
-    0 25px 50px -12px rgba(0, 0, 0, 0.25),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
-  position: relative;
-  z-index: 1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 40px 32px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 .card-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .logo {
-  width: 80px;
-  height: 80px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 20px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #409eff 0%, #66b1ff 100%);
+  border-radius: 8px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 auto 20px;
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  margin: 0 auto 16px;
 }
 
 .title {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 600;
   color: #303133;
   margin: 0 0 8px 0;
 }
@@ -752,7 +678,7 @@ onMounted(() => {
 }
 
 .form-tabs :deep(.el-tabs__item) {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   color: #909399;
   height: 40px;
@@ -766,14 +692,14 @@ onMounted(() => {
 
 .form-tabs :deep(.el-tabs__active-bar) {
   background-color: #409eff;
-  height: 3px;
+  height: 2px;
 }
 
 .login-tabs {
   display: flex;
   margin-bottom: 24px;
   background: #f5f7fa;
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 4px;
 }
 
@@ -784,7 +710,7 @@ onMounted(() => {
   font-size: 14px;
   color: #606266;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 4px;
   transition: all 0.3s ease;
 }
 
@@ -792,12 +718,33 @@ onMounted(() => {
   background: #fff;
   color: #409eff;
   font-weight: 500;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 .login-form,
 .register-form {
   margin-bottom: 20px;
+}
+
+:deep(.el-form-item) {
+  margin-bottom: 20px;
+}
+
+:deep(.el-input--large .el-input__wrapper) {
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #dcdfe6 inset;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-input--large.is-focus .el-input__wrapper) {
+  box-shadow: 0 0 0 1px #409eff inset;
+}
+
+:deep(.el-input--large .el-input__inner) {
+  font-size: 14px;
+  padding: 0 15px;
+  height: 42px;
+  line-height: 42px;
 }
 
 .captcha-item {
@@ -816,10 +763,15 @@ onMounted(() => {
 }
 
 .captcha-image {
-  height: 40px;
-  border-radius: 4px;
+  height: 42px;
+  border-radius: 6px;
   cursor: pointer;
   border: 1px solid #dcdfe6;
+  transition: all 0.3s ease;
+}
+
+.captcha-image:hover {
+  border-color: #c0c4cc;
 }
 
 .sms-code-item {
@@ -840,19 +792,26 @@ onMounted(() => {
 .sms-btn {
   white-space: nowrap;
   width: 120px;
+  border-radius: 6px;
 }
 
 .submit-btn {
   width: 100%;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   height: 44px;
-  border-radius: 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(64, 158, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.3);
 }
 
 .form-footer {
   text-align: center;
-  padding-top: 10px;
+  padding-top: 8px;
 }
 
 .switch-text {
@@ -865,7 +824,6 @@ onMounted(() => {
 .switch-text em {
   color: #409eff;
   font-style: normal;
-  text-decoration: underline;
 }
 
 .switch-text:hover em {
@@ -881,23 +839,44 @@ onMounted(() => {
   flex: 1;
 }
 
+:deep(.el-dialog) {
+  border-radius: 8px;
+}
+
+:deep(.el-dialog__header) {
+  padding: 20px 20px 0;
+}
+
+:deep(.el-dialog__body) {
+  padding: 24px 20px;
+}
+
+:deep(.el-dialog__footer) {
+  padding: 12px 20px 20px;
+}
+
 @media (max-width: 480px) {
   .login-card {
     padding: 30px 20px;
-    border-radius: 16px;
+    margin: 16px;
   }
 
   .title {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .logo {
-    width: 64px;
-    height: 64px;
+    width: 52px;
+    height: 52px;
   }
 
   .captcha-item,
   .sms-code-item {
+    flex-direction: column;
+  }
+
+  .captcha-item :deep(.el-form-item__content),
+  .sms-code-item :deep(.el-form-item__content) {
     flex-direction: column;
   }
 
