@@ -106,7 +106,6 @@
               link
               :icon="Delete"
               @click="handleDelete(scope.row)"
-              :disabled="hasChildren(scope.row)"
             >
               删除
             </el-button>
@@ -222,6 +221,7 @@ import {
   createCategory,
   updateCategory,
   deleteCategory,
+  getChildren,
   updateSort,
   moveCategory,
   moveWithPosition
@@ -406,23 +406,50 @@ const handleEdit = (row) => {
 }
 
 const handleDelete = async (row) => {
-  if (hasChildren(row)) {
-    ElMessage.warning('存在子分类，不能删除')
-    return
-  }
-
   try {
-    await ElMessageBox.confirm(`确定要删除分类 "${row.name}" 吗？`, '提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning'
-    })
+    let cascade = false
+    let confirmMessage = ''
 
-    await deleteCategory(row.id)
+    const childrenCount = hasChildren(row) ? row.children.length : 0
+
+    if (childrenCount > 0) {
+      const childNames = row.children.slice(0, 3).map(c => c.name).join('、')
+      const moreCount = childrenCount > 3 ? childrenCount - 3 : 0
+      const moreText = moreCount > 0 ? ` 等 ${moreCount} 个` : ''
+
+      confirmMessage = `确定要删除分类 "${row.name}" 吗？\n\n该分类下有 ${childrenCount} 个子分类：\n${childNames}${moreText}\n\n选择"确定并级联删除"将同时删除所有子分类。`
+
+      const { value } = await ElMessageBox.confirm(confirmMessage, '提示', {
+        confirmButtonText: '确定并级联删除',
+        cancelButtonText: '取消',
+        type: 'warning',
+        distinguishCancelAndClose: true
+      }).catch(action => {
+        if (action === 'cancel') {
+          return { value: 'cancel' }
+        }
+        return { value: 'confirm' }
+      })
+
+      if (value === 'cancel') {
+        return
+      }
+      cascade = true
+    } else {
+      confirmMessage = `确定要删除分类 "${row.name}" 吗？`
+      await ElMessageBox.confirm(confirmMessage, '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      })
+      cascade = false
+    }
+
+    await deleteCategory(row.id, cascade)
     ElMessage.success('删除成功')
     fetchCategoryTree()
   } catch (error) {
-    if (error !== 'cancel') {
+    if (error !== 'cancel' && error?.value !== 'cancel') {
       console.error('删除失败:', error)
     }
   }

@@ -37,10 +37,25 @@ export function updateCategory(data) {
   })
 }
 
-export function deleteCategory(id) {
+export function deleteCategory(id, cascade = false) {
   return request({
     url: `/question/category/${id}`,
-    method: 'delete'
+    method: 'delete',
+    params: { cascade }
+  })
+}
+
+export function getChildren(id) {
+  return request({
+    url: `/question/category/${id}/children`,
+    method: 'get'
+  })
+}
+
+export function hasQuestions(id) {
+  return request({
+    url: `/question/category/${id}/has-questions`,
+    method: 'get'
   })
 }
 

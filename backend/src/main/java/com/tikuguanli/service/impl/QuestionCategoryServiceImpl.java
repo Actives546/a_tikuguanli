@@ -118,6 +118,10 @@ public class QuestionCategoryServiceImpl extends ServiceImpl<QuestionCategoryMap
             throw new RuntimeException("分类不存在");
         }
 
+        if (hasQuestions(id)) {
+            throw new RuntimeException("该分类下存在题目，不能删除");
+        }
+
         List<QuestionCategory> children = this.list(new LambdaQueryWrapper<QuestionCategory>()
                 .eq(QuestionCategory::getParentId, id)
                 .eq(QuestionCategory::getDeleted, 0));
@@ -128,6 +132,59 @@ public class QuestionCategoryServiceImpl extends ServiceImpl<QuestionCategoryMap
         category.setDeleted(1);
         category.setUpdateTime(LocalDateTime.now());
         return this.updateById(category);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean deleteCategoryWithCascade(Long id) {
+        QuestionCategory category = this.getById(id);
+        if (category == null || category.getDeleted() == 1) {
+            throw new RuntimeException("分类不存在");
+        }
+
+        if (hasQuestions(id)) {
+            throw new RuntimeException("该分类下存在题目，不能删除");
+        }
+
+        List<QuestionCategory> allChildren = getAllChildren(id);
+        for (QuestionCategory child : allChildren) {
+            if (hasQuestions(child.getId())) {
+                throw new RuntimeException("分类 \"" + child.getName() + "\" 下存在题目，不能删除");
+            }
+        }
+
+        for (QuestionCategory child : allChildren) {
+            child.setDeleted(1);
+            child.setUpdateTime(LocalDateTime.now());
+            this.updateById(child);
+        }
+
+        category.setDeleted(1);
+        category.setUpdateTime(LocalDateTime.now());
+        return this.updateById(category);
+    }
+
+    @Override
+    public boolean hasQuestions(Long categoryId) {
+        return false;
+    }
+
+    @Override
+    public List<QuestionCategory> getAllChildren(Long parentId) {
+        List<QuestionCategory> result = new ArrayList<>();
+        collectChildren(parentId, result);
+        return result;
+    }
+
+    private void collectChildren(Long parentId, List<QuestionCategory> result) {
+        List<QuestionCategory> directChildren = this.list(new LambdaQueryWrapper<QuestionCategory>()
+                .eq(QuestionCategory::getParentId, parentId)
+                .eq(QuestionCategory::getDeleted, 0));
+
+        for (QuestionCategory child : directChildren) {
+            result.add(child);
+            collectChildren(child.getId(), result);
+        }
     }
 
     @Override

@@ -49,9 +49,26 @@ public class QuestionCategoryController {
     }
 
     @DeleteMapping("/{id}")
-    public Result<String> deleteCategory(@PathVariable Long id) {
-        questionCategoryService.deleteCategory(id);
+    public Result<String> deleteCategory(@PathVariable Long id,
+            @RequestParam(required = false, defaultValue = "false") Boolean cascade) {
+        if (cascade != null && cascade) {
+            questionCategoryService.deleteCategoryWithCascade(id);
+        } else {
+            questionCategoryService.deleteCategory(id);
+        }
         return Result.success("删除成功");
+    }
+
+    @GetMapping("/{id}/children")
+    public Result<List<QuestionCategory>> getChildren(@PathVariable Long id) {
+        List<QuestionCategory> children = questionCategoryService.getAllChildren(id);
+        return Result.success(children);
+    }
+
+    @GetMapping("/{id}/has-questions")
+    public Result<Boolean> hasQuestions(@PathVariable Long id) {
+        boolean hasQuestions = questionCategoryService.hasQuestions(id);
+        return Result.success(hasQuestions);
     }
 
     @PutMapping("/sort")
