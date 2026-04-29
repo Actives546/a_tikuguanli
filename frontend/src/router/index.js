@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import Layout from '@/layout/Layout.vue'
 
 const routes = [
   {
@@ -12,10 +13,58 @@ const routes = [
     meta: { title: '登录', requiresAuth: false }
   },
   {
-    path: '/home',
-    name: 'Home',
-    component: () => import('@/views/Home.vue'),
-    meta: { title: '首页', requiresAuth: true }
+    path: '/',
+    component: Layout,
+    children: [
+      {
+        path: 'home',
+        name: 'Home',
+        component: () => import('@/views/Home.vue'),
+        meta: { title: '首页', requiresAuth: true }
+      },
+      {
+        path: 'question/list',
+        name: 'QuestionList',
+        component: () => import('@/views/question/QuestionList.vue'),
+        meta: { title: '题目列表', requiresAuth: true }
+      },
+      {
+        path: 'question/category',
+        name: 'QuestionCategory',
+        component: () => import('@/views/question/Category.vue'),
+        meta: { title: '题目分类', requiresAuth: true }
+      },
+      {
+        path: 'paper/list',
+        name: 'PaperList',
+        component: () => import('@/views/paper/PaperList.vue'),
+        meta: { title: '试卷列表', requiresAuth: true }
+      },
+      {
+        path: 'paper/category',
+        name: 'PaperCategory',
+        component: () => import('@/views/paper/Category.vue'),
+        meta: { title: '试卷分类', requiresAuth: true }
+      },
+      {
+        path: 'system/user',
+        name: 'SystemUser',
+        component: () => import('@/views/system/User.vue'),
+        meta: { title: '用户管理', requiresAuth: true }
+      },
+      {
+        path: 'system/role',
+        name: 'SystemRole',
+        component: () => import('@/views/system/Role.vue'),
+        meta: { title: '角色管理', requiresAuth: true }
+      },
+      {
+        path: 'system/menu',
+        name: 'SystemMenu',
+        component: () => import('@/views/system/Menu.vue'),
+        meta: { title: '菜单管理', requiresAuth: true }
+      }
+    ]
   },
   {
     path: '/test',
