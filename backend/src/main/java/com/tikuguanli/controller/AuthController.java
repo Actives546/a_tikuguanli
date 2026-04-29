@@ -5,14 +5,12 @@ import com.tikuguanli.dto.LoginDTO;
 import com.tikuguanli.dto.PhoneLoginDTO;
 import com.tikuguanli.dto.RegisterDTO;
 import com.tikuguanli.dto.ResetPasswordDTO;
-import com.tikuguanli.entity.User;
 import com.tikuguanli.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
-import java.util.HashMap;
 import java.util.Map;
 
 @RestController
@@ -49,19 +47,11 @@ public class AuthController {
     @GetMapping("/user-info")
     public Result<Map<String, Object>> getUserInfo(HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
-        User user = userService.getById(userId);
+        Map<String, Object> userInfo = userService.getUserInfoWithPermissions(userId);
 
-        if (user == null) {
+        if (userInfo == null) {
             return Result.error(401, "用户不存在");
         }
-
-        Map<String, Object> userInfo = new HashMap<>();
-        userInfo.put("id", user.getId());
-        userInfo.put("username", user.getUsername());
-        userInfo.put("nickname", user.getNickname());
-        userInfo.put("phone", user.getPhone());
-        userInfo.put("avatar", user.getAvatar());
-        userInfo.put("status", user.getStatus());
 
         return Result.success(userInfo);
     }

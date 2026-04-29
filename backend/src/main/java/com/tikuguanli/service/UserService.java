@@ -7,6 +7,7 @@ import com.tikuguanli.dto.RegisterDTO;
 import com.tikuguanli.dto.ResetPasswordDTO;
 import com.tikuguanli.entity.User;
 
+import java.util.List;
 import java.util.Map;
 
 public interface UserService extends IService<User> {
@@ -22,4 +23,10 @@ public interface UserService extends IService<User> {
     User getByUsername(String username);
 
     User getByPhone(String phone);
+
+    List<String> getUserRoles(Long userId);
+
+    List<String> getUserPermissions(Long userId);
+
+    Map<String, Object> getUserInfoWithPermissions(Long userId);
 }

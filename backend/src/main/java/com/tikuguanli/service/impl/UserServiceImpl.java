@@ -6,7 +6,10 @@ import com.tikuguanli.dto.LoginDTO;
 import com.tikuguanli.dto.PhoneLoginDTO;
 import com.tikuguanli.dto.RegisterDTO;
 import com.tikuguanli.dto.ResetPasswordDTO;
+import com.tikuguanli.entity.Role;
 import com.tikuguanli.entity.User;
+import com.tikuguanli.mapper.MenuMapper;
+import com.tikuguanli.mapper.RoleMapper;
 import com.tikuguanli.mapper.UserMapper;
 import com.tikuguanli.service.UserService;
 import com.tikuguanli.utils.JwtUtils;
@@ -15,12 +18,14 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -29,6 +34,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
     private final StringRedisTemplate stringRedisTemplate;
+    private final RoleMapper roleMapper;
+    private final MenuMapper menuMapper;
 
     private static final String CAPTCHA_PREFIX = "captcha:";
     private static final String SMS_CODE_PREFIX = "sms:";
@@ -172,6 +179,37 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 .eq(User::getDeleted, 0));
     }
 
+    @Override
+    public List<String> getUserRoles(Long userId) {
+        List<Role> roles = roleMapper.selectByUserId(userId);
+        if (CollectionUtils.isEmpty(roles)) {
+            return List.of();
+        }
+        return roles.stream()
+                .map(Role::getCode)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<String> getUserPermissions(Long userId) {
+        return menuMapper.selectPermissionsByUserId(userId);
+    }
+
+    @Override
+    public Map<String, Object> getUserInfoWithPermissions(Long userId) {
+        User user = getById(userId);
+        if (user == null) {
+            return null;
+        }
+
+        Map<String, Object> userInfo = buildUserInfo(user);
+        userInfo.put("roles", getUserRoles(userId));
+        userInfo.put("permissions", getUserPermissions(userId));
+        userInfo.put("status", user.getStatus());
+
+        return userInfo;
+    }
+
     private Map<String, Object> buildUserInfo(User user) {
         Map<String, Object> userInfo = new HashMap<>();
         userInfo.put("id", user.getId());
@@ -179,6 +217,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         userInfo.put("nickname", user.getNickname());
         userInfo.put("phone", user.getPhone());
         userInfo.put("avatar", user.getAvatar());
+        userInfo.put("roles", getUserRoles(user.getId()));
+        userInfo.put("permissions", getUserPermissions(user.getId()));
+        userInfo.put("status", user.getStatus());
         return userInfo;
     }
 }
